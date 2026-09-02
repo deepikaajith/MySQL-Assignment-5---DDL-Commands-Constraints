@@ -1,9 +1,6 @@
-create database Departments_Info;
-use Departments_Info;
-create database Locations;
-use locations;
-create database employees;
-use employees;
+
+create database employee;
+use employee;
 create table Departments(
 Department_id int,
 Department_Name varchar(100));
@@ -47,73 +44,31 @@ Truncate table Employees;
 Drop table employees;
 drop database employees;
 Drop table Departments_Info;
-drop database Departments_Info;
 Drop table Locations;
-drop database Locations;
-drop database departments;
-drop database Location;
-create database Departments;
-use departments;
-create table Departments(
+
+create table departments(
 department_id int primary key,
 department_name varchar(100) not null unique);
-insert into departments (department_id,department_name)
-values(1,'HR'),
-(2,'Finance');
-select* from Departments;
-create database Location;
-use Location;
-create table Location(
-Location_id int primary key,
-Location varchar(30));
-insert into Location(Location_id,Location)
-values
-(1,'Kollam'),
-(2,'Kochi');
-select * from Location;
-create database Employees;
-use employees;
-create table employees(
+
+create table location (
+location_id int primary key auto_increment,
+location varchar(30) not null unique);
+
+create table employees (
 employee_id int primary key,
 employee_name varchar(50) not null,
-gender enum('M','F') check(gender ='M' or 'F'),
-age int check(age>=18),
-hire_date date default (CURRENT_DATE),
-Designation varchar(200),
-Department_id int,
-salary decimal(10,2),
-Foreign key(department_id) references Departments(Department_id),
-Location_id int,
-Foreign key(Location_id) references Location(Location_id));
-select* from employees;
-/*create table Location(
-Location_id int auto_increment primary key,
-Location varchar(30));
-select* from location;
-insert into Location(Location) value
-('Kollam'),
-('Kochi'),
-('Kottayam');*/
-/*create table Location(
-Location_id int auto_increment primary key,
-Location varchar(30) not null unique);*/
-insert into employees(
-employee_id,
-employee_name,
-gender,
-age,
-Designation,
-Salary,
-Department_id,
-Location_id)
-values
-(1,'Maya','F',32,'Manager',45000,1,1),
-(2,'Jeena','F',24,'Staff',55555,2,2);
+gender enum('M','F') check(gender = 'M' or 'F'),
+age int check(age >= 18),
+hire_date DATE DEFAULT (CURRENT_DATE),
+designation VARCHAR(100),
+department_id INT,
+location_id INT,
+salary DECIMAL(10,2),
+FOREIGN KEY (department_id) REFERENCES departments(department_id),
+FOREIGN KEY (location_id) REFERENCES location(location_id)
+);
 
-Delete from employees
-where employee_id IN(1,2,3,4,5,6);
-UPDATE employees
-SET hire_date = CURRENT_DATE
-WHERE hire_date IS NULL;
-set sql_safe_updates = 0;
+select * from departments;
+select * from employees;
+select * from location;
 
